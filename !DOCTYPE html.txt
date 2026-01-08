@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Academia de SDR – Mentorias</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        :root {
+            --bg-main: #050816;
+            --bg-card: #0b1020;
+            --bg-soft: #111827;
+            --accent: #6366f1;
+            --accent-soft: rgba(99, 102, 241, 0.12);
+            --accent-strong: #4f46e5;
+            --danger: #f97373;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --border-soft: #1f2937;
+            --radius-lg: 18px;
+            --radius-md: 10px;
+            --radius-pill: 999px;
+            --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+            --shadow-soft-sm: 0 10px 25px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #111827 0, #020617 45%, #020617 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 1120px;
+            margin: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #020617, #020617 40%, rgba(99,102,241,0.25));
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(148,163,184,0.22);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: var(--shadow-soft-sm);
+        }
+
+        header .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 16px;
+            background: radial-gradient(circle at 20% 20%, #ffffff, #6366f1 40%, #020617 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            color: #020617;
+            box-shadow: 0 12px 35px rgba(99,102,241,0.65);
+        }
+
+        header h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        header p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .user-badge {
+            font-size: 13px;
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148,163,184,0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #22c55e;
+            box-shadow: 0 0 10px rgba(22,163,74,0.9);
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 880px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: radial-gradient(circle at top left, rgba(148,163,184,0.16), transparent 55%),
+                        linear-gradient(145deg, #020617, #020617 50%, #020617);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-soft);
+            padding: 18px 18px 16px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: var(--radius-pill);
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(148,163,184,0.3);
+            color: var(--text-muted);
+        }
+
+        .tag.accent {
+            background: var(--accent-soft);
+            color: #c7d2fe;
+            border-color: rgba(129,140,248,0.6);
+        }
+
+        /* Inputs */
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #e5e7eb;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            background: rgba(15,23,42,0.95);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(55,65,81,0.9);
+            padding: 9px 10px;
+            font-size: 13px;
+            color: var(--text-main);
+            outline: none;
+            transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #6b7280;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px rgba(129,140,248,0.35);
+            background: #020617;
+        }
+
+        .field-group {
+            margin-bottom: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 9px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            color: #eef2ff;
+            box-shadow: 0 12px 35px rgba(79,70,229,0.6);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 40px rgba(79,70,229,0.7);
+        }
+
+        .btn-ghost {
+            background: rgba(15,23,42,0.9);
+            color: var(--text-muted);
+            border: 1px solid rgba(75,85,99,0.9);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(17,24,39,1);
+            transform: translateY(-1px);
+        }
+
+        .btn-small {
+            padding: 6px 11px;
+            font-size: 12px;
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Layouts específicos */
+        .hidden {
+            display: none !important;
+        }
+
+        .step-indicator {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill-option {
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(55,65,81,0.9);
+            background: rgba(15,23,42,0.95);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .pill-option.active {
+            border-color: var(--accent);
+            background: rgba(79,70,229,0.16);
+            color: #e0e7ff;
+        }
+
+        .two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 640px) {
+            .two-cols {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Diagnóstico */
+        .diagnostico-badge {
+            padding: 7px 11px;
+            border-radius: var(--radius-md);
+            background: rgba(15,23,42,0.95);
+            border: 1px solid rgba(75,85,99,0.9);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .nivel-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 9px;
+            border-radius: var(--radius-pill);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .nivel-basico {
+            background: rgba(248,250,252,0.03);
+            color: #bfdbfe;
+            border: 1px solid rgba(59,130,246,0.7);
+        }
+
+        .nivel-intermediario {
+            background: rgba(236,252,203,0.05);
+            color: #bbf7d0;
+            border: 1px solid rgba(34,197,94,0.7);
+        }
+
+        .nivel-avancado {
+            background: rgba(254,243,199,0.06);
+            color: #fed7aa;
+            border: 1px solid rgba(249,115,22,0.7);
+        }
+
+        .diagnostico-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Aulas */
+        .aulas-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 880px) {
+            .aulas-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .lista-aulas {
+            max-height: 420px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .aula-item {
+            border-radius: 12px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            background: rgba(15,23,42,0.95);
+            border: 1px solid rgba(31,41,55,0.9);
+            cursor: pointer;
+            transition: background 0.12s ease, border 0.12s ease, transform 0.08s ease;
+        }
+
+        .aula-item:hover {
+            background: rgba(17,24,39,1);
+            transform: translateY(-1px);
+        }
+
+        .aula-item.active {
+            border-color: var(--accent);
+            background: rgba(79,70,229,0.18);
+        }
+
+        .aula-item-title {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .aula-item-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .nivel-label {
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(75,85,99,0.9);
+            color: var(--text-muted);
+        }
+
+        .aula-conteudo h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .aula-conteudo small {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .aula-conteudo section {
+            margin-top: 10px;
+        }
+
+        .aula-conteudo ul {
+            margin-left: 16px;
+            margin-top: 4px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .aula-conteudo ul li {
+            margin-bottom: 3px;
+        }
+
+        .exercise-box {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(15,23,42,0.94);
+            border: 1px dashed rgba(75,85,99,0.9);
+        }
+
+        .exercise-label {
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .helper-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        .highlight {
+            color: #e5e7eb;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 7px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(75,85,99,0.9);
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .muted {
+            color: var(--text-muted);
+        }
+
+        .danger-text {
+            color: var(--danger);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <header>
+        <div class="brand">
+            <div class="logo-badge">S</div>
+            <div>
+                <h1>Academia de SDR – Mentorias</h1>
+                <p>Treinamento guiado para atendimento, perguntas poderosas e posicionamento profissional.</p>
+            </div>
+        </div>
+        <div id="userBadge" class="user-badge">
+            <span class="pill-dot"></span>
+            <span id="userNameLabel">Bem-vindo(a), SDR!</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- COLUNA ESQUERDA: ENTRADA + QUESTIONÁRIO + DIAGNÓSTICO -->
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Início & Diagnóstico</div>
+                    <div class="card-subtitle">Entenda o seu perfil antes de cair nas aulas.</div>
+                </div>
+                <span class="tag accent">Passo 1 – Conhecer você</span>
+            </div>
+
+            <!-- Tela de Nome -->
+            <div id="stepName">
+                <p class="step-indicator">1 de 3 – Quem é você na operação?</p>
+                <div class="field-group">
+                    <label for="nome">Seu nome ou apelido</label>
+                    <input id="nome" type="text" placeholder="Ex: João, Ana, Lek do SDR..." />
+                </div>
+                <div class="field-group">
+                    <label for="objetivoCurto">Em uma frase: por que você quer ser SDR de mentorias?</label>
+                    <input id="objetivoCurto" type="text" placeholder="Ex: Quero ganhar bem trabalhando de casa atendendo leads." />
+                </div>
+                <button class="btn btn-primary btn-full" onclick="goToQuestionario()">
+                    Continuar para o diagnóstico
+                    <span>➜</span>
+                </button>
+            </div>
+
+            <!-- Questionário -->
+            <div id="stepQuestionario" class="hidden">
+                <p class="step-indicator">2 de 3 – Questionário de perfil</p>
+
+                <div class="two-cols">
+                    <div class="field-group">
+                        <label>Nível atual em vendas/atendimento</label>
+                        <div class="pill-row" id="nivelExperiencia">
+                            <div class="pill-option" data-value="1">Nunca trabalhei com isso</div>
+                            <div class="pill-option" data-value="2">Já atendi um pouco</div>
+                            <div class="pill-option" data-value="3">Tenho experiência moderada</div>
+                            <div class="pill-option" data-value="4">Sou bem experiente</div>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label>Canal que você mais quer dominar como SDR</label>
+                        <select id="canalFavorito">
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="Ligação">Ligação (telefone)</option>
+                            <option value="Todos">Todos os canais</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="two-cols">
+                    <div class="field-group">
+                        <label>Qual é sua maior dificuldade hoje?</label>
+                        <select id="maiorDificuldade">
+                            <option value="perguntas">Não sei fazer as perguntas certas</option>
+                            <option value="objeções">Travo quando o cliente dá objeção</option>
+                            <option value="fechamento">Não sei encaminhar bem para o fechamento</option>
+                            <option value="medo">Medo de parecer chato ou insistente</option>
+                            <option value="organizacao">Falta organização no atendimento</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label>Como você se sente falando com clientes?</label>
+                        <div class="pill-row" id="confiancaNivel">
+                            <div class="pill-option" data-value="1">Tímido(a)</div>
+                            <div class="pill-option" data-value="2">Mediano</div>
+                            <div class="pill-option" data-value="3">Seguro(a)</div>
+                            <div class="pill-option" data-value="4">Muito seguro(a)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>O que seria um resultado INCRÍVEL para você em 90 dias como SDR de mentorias?</label>
+                    <textarea id="resultadoDesejado" placeholder="Ex: Fechar X contratos por mês, ter renda de Y, dominar scripts e objeções..."></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label>Você já participou de alguma mentoria, curso ou treinamento antes? Conte rapidinho.</label>
+                    <textarea id="historicoTreino" placeholder="Ex: Já fiz uma mentoria de vendas, mas não concluí / Nunca fiz / Já trabalhei em outro funil..."></textarea>
+                </div>
+
+                <small class="muted">
+                    Quanto mais sincero(a) você for aqui, melhor o diagnóstico e as recomendações de aulas.
+                </small>
+
+                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                    <button class="btn btn-ghost btn-small" onclick="backToName()">Voltar</button>
+                    <button class="btn btn-primary btn-small" onclick="gerarDiagnostico()">
+                        Gerar diagnóstico e nível
+                        <span>⚡</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Diagnóstico -->
+            <div id="stepDiagnostico" class="hidden">
+                <p class="step-indicator">3 de 3 – Seu diagnóstico inicial</p>
+
+                <div class="diagnostico-badge">
+                    <div id="diagnosticoResumo" class="diagnostico-text">
+                        <!-- Texto preenchido via JS -->
+                    </div>
+                    <div id="nivelBadge" class="nivel-tag nivel-basico" style="margin-top: 8px;">
+                        <!-- Nível preenchido via JS -->
+                    </div>
+                </div>
+
+                <p class="diagnostico-text" id="diagnosticoTexto">
+                    <!-- Texto detalhado via JS -->
+                </p>
+
+                <div style="margin-top: 10px;">
+                    <span class="chip">
+                        <span>🎯</span>
+                        <span id="aulaRecomendadaTexto">Aula recomendada inicial: 1</span>
+                    </span>
+                </div>
+
+                <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="btn btn-primary btn-small" onclick="irParaAulas()">
+                        Ir direto para as aulas
+                    </button>
+                    <button class="btn btn-ghost btn-small" onclick="refazerQuestionario()">
+                        Refazer questionário
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLUNA DIREITA: AULAS -->
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Módulo de Aulas</div>
+                    <div class="card-subtitle">
+                        15 aulas focadas em SDR de mentorias: perguntas, postura, objeções e condução.
+                    </div>
+                </div>
+                <span class="tag">Passo 2 – Prática guiada</span>
+            </div>
+
+            <div id="aulasWrapper" class="aulas-layout">
+                <!-- Lista de Aulas -->
+                <div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                        <span class="muted" style="font-size: 12px;">Selecione uma aula para estudar</span>
+                        <span class="nivel-label" id="nivelAtualLabel">Nível: -</span>
+                    </div>
+                    <div class="lista-aulas" id="listaAulas">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <!-- Conteúdo da Aula -->
+                <div class="aula-conteudo">
+                    <h3 id="aulaTitulo">Comece pelo diagnóstico 👈</h3>
+                    <small id="aulaMeta">Assim que você gerar o diagnóstico, as aulas serão liberadas aqui.</small>
+
+                    <section id="aulaResumoSection" class="hidden">
+                        <h4 style="font-size: 13px; margin-top: 10px;">Resumo da aula</h4>
+                        <p id="aulaResumo" class="muted" style="font-size: 13px; margin-top: 2px;"></p>
+                    </section>
+
+                    <section id="aulaPontosSection" class="hidden">
+                        <h4 style="font-size: 13px; margin-top: 8px;">Pontos principais</h4>
+                        <ul id="aulaPontos"></ul>
+                    </section>
+
+                    <section id="aulaExercicioSection" class="hidden">
+                        <div class="exercise-box">
+                            <div class="exercise-label">Exercício prático desta aula</div>
+                            <p id="aulaExercicioTexto" class="muted" style="margin-bottom: 6px;"></p>
+                            <textarea id="respostaExercicio" placeholder="Digite aqui como você responderia o lead nessa situação..."></textarea>
+
+                            <div class="helper-row">
+                                <button class="btn btn-ghost btn-small" onclick="mostrarSugestaoResposta()">
+                                    Ver sugestão de resposta de SDR
+                                </button>
+                                <button class="btn btn-ghost btn-small" onclick="mostrarDicaCriativa()">
+                                    Dica de pergunta criativa
+                                </button>
+                            </div>
+
+                            <div id="saidaHelpers" class="helper-text"></div>
+                            <div class="danger-text">
+                                Lembre-se: o objetivo não é decorar. É entender o raciocínio e adaptar com sua própria linguagem.
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    // ---------- ESTADO GLOBAL ----------
+    const state = {
+        nome: "",
+        nivelExperiencia: 0,
+        confianca: 0,
+        canalFavorito: "WhatsApp",
+        maiorDificuldade: "perguntas",
+        nivelDiagnostico: "Básico", // Básico, Intermediário, Avançado
+        aulaRecomendada: 1,
+        aulas: [],
+        aulaAtualIndex: null
+    };
+
+    // ---------- AULAS (15 AULAS COMPLETAS) ----------
+    const aulasData = [
+        {
+            numero: 1,
+            titulo: "Mentalidade e papel de um SDR de mentorias",
+            nivel: "Básico",
+            resumo: "Entenda qual é o seu verdadeiro papel como SDR, o que você NÃO deve fazer e como pensar como um investigador, não como um vendedor chato.",
+            pontos: [
+                "SDR não vende: SDR qualifica, investiga e conduz.",
+                "O foco é entender o lead, não empurrar a mentoria.",
+                "Quem faz mais perguntas, controla a conversa.",
+                "Você não discute com o lead: você clareia o cenário."
+            ],
+            exercicio: "Escreva, com suas palavras, qual é o papel de um SDR de mentoria e o que você NÃO fará mais a partir de hoje.",
+            sugestaoResposta: "Meu papel como SDR de mentoria é entender o momento do lead, fazer perguntas que clareiem as dores e o objetivo dele, e conduzir para o próximo passo sem pressionar. Eu não vou discutir preço, não vou prometer resultado e não vou forçar fechamento. Eu vou atuar como alguém que ajuda o lead a tomar a melhor decisão com base no que ele realmente quer resolver.",
+            dicaCriativa: "Comece sempre com: 'Me conta rapidinho, o que te fez buscar esse tipo de mentoria agora?' – isso abre espaço para o lead falar e te dá munição."
+        },
+        {
+            numero: 2,
+            titulo: "Roteiro de abertura humana (sem parecer robô)",
+            nivel: "Básico",
+            resumo: "Aprenda uma estrutura simples de abertura que funciona em WhatsApp, Instagram ou ligação, sem soar mecânico ou desesperado.",
+            pontos: [
+                "Abertura curta, simples e com o nome do lead.",
+                "Mencionar o motivo do contato em 1 frase.",
+                "Fechar a abertura com uma pergunta aberta.",
+                "Evitar textão logo de cara."
+            ],
+            exercicio: "Crie 2 aberturas diferentes para um lead que demonstrou interesse em uma mentoria de crescimento profissional.",
+            sugestaoResposta: "Oi, [nome], tudo bem? Vi aqui que você demonstrou interesse na nossa mentoria de crescimento profissional. Me conta rapidinho: em qual área da sua vida profissional você mais sente que está travado(a) hoje?",
+            dicaCriativa: "Teste trocar 'me conta rapidinho' por 'se você pudesse destravar uma coisa hoje' – isso mexe com o desejo imediato."
+        },
+        {
+            numero: 3,
+            titulo: "Perguntas poderosas – parte 1 (diagnóstico)",
+            nivel: "Básico",
+            resumo: "Como usar perguntas simples para entender o contexto, sem deixar o lead cansado ou irritado.",
+            pontos: [
+                "Perguntas abertas puxam história, não só 'sim ou não'.",
+                "Uma boa pergunta vale mais que um pitch perfeito.",
+                "Você não precisa de 20 perguntas, só das certas.",
+                "Evite perguntas que parecem interrogatório."
+            ],
+            exercicio: "Crie 3 perguntas para entender: o momento atual, o que o lead já tentou e o que ele quer nos próximos 3 meses.",
+            sugestaoResposta: "1) 'Hoje, como está sua situação nessa área que você quer melhorar?' 2) 'O que você já tentou fazer para resolver isso até agora?' 3) 'Se em 3 meses você olhasse para trás e dissesse: valeu a pena ter entrado na mentoria, o que teria acontecido?'",
+            dicaCriativa: "Use prazos: 'nos últimos 30 dias', 'nos próximos 90 dias' – isso ajuda o lead a ser mais específico."
+        },
+        {
+            numero: 4,
+            titulo: "Perguntas poderosas – parte 2 (dor e consequência)",
+            nivel: "Intermediário",
+            resumo: "Aprofundando a dor sem ser agressivo: fazendo o lead perceber a consequência de não agir.",
+            pontos: [
+                "Dores superficiais não fazem ninguém comprar.",
+                "A consequência mostra para onde a vida do lead está indo se nada mudar.",
+                "Você não inventa dor – você revela o que já está lá.",
+                "Sempre com respeito e sem julgamento."
+            ],
+            exercicio: "Monte 2 perguntas para aprofundar a dor de um lead que se sente travado profissionalmente há anos.",
+            sugestaoResposta: "'E se nada mudar nos próximos 6 meses, o que você acha que vai continuar acontecendo na sua vida profissional?' e 'Quando você percebe que isso está travado há anos, o que isso te faz sentir de verdade?'",
+            dicaCriativa: "Pergunte: 'O que você está deixando de ganhar por causa disso?' – dinheiro, relacionamento, tempo, tudo conta."
+        },
+        {
+            numero: 5,
+            titulo: "Validação e espelhamento – fazendo o lead se sentir entendido",
+            nivel: "Intermediário",
+            resumo: "Antes de conduzir, você precisa mostrar que realmente entendeu. Isso derruba defesas do cliente.",
+            pontos: [
+                "Validar é reconhecer o sentimento do lead sem julgar.",
+                "Espelhar é devolver com outras palavras o que ele falou.",
+                "Leads se abrem muito mais quando se sentem compreendidos.",
+                "Isso cria conexão sem precisar puxar papo aleatório."
+            ],
+            exercicio: "Escreva uma resposta sua validando um lead que diz: 'Já tentei de tudo e nada funciona pra mim'.",
+            sugestaoResposta: "'Entendo totalmente o que você está sentindo. É bem frustrante se esforçar, tentar várias coisas e parecer que nada anda, né? Ainda mais quando parece que funciona para os outros e não pra você. Deixa eu te perguntar: em qual dessas tentativas você mais criou expectativa e se decepcionou?'",
+            dicaCriativa: "Use frases como: 'faz sentido', 'eu entendo', 'muita gente chega aqui sentindo a mesma coisa' – isso tira o peso do lead."
+        },
+        {
+            numero: 6,
+            titulo: "Objeções clássicas – 'tá caro' (sem discutir preço)",
+            nivel: "Intermediário",
+            resumo: "Responda objeções sem entrar em briga de preço, trazendo o foco de volta para o valor.",
+            pontos: [
+                "'Tá caro' quase nunca é sobre o número em si.",
+                "Você não rebaixa a mentoria para caber no medo do lead.",
+                "Faça o lead comparar o preço com o problema, não com outra coisa qualquer.",
+                "Curiosidade sincera é melhor que defesa automática."
+            ],
+            exercicio: "Crie uma resposta para um lead que diz: 'Nossa, achei caro, não sei se vale a pena'.",
+            sugestaoResposta: "'Entendo, é super importante você sentir segurança no que está investindo. Deixa eu te perguntar: quando você diz que achou caro, você está comparando com o quê exatamente? Com outro curso, com alguma expectativa de valor, ou com o momento financeiro que você está vivendo hoje?'",
+            dicaCriativa: "Depois que ele responder, pergunte: 'E se isso que você quer mudar continuar assim pelos próximos 12 meses, quanto você acha que isso vai te custar de verdade?'"
+        },
+        {
+            numero: 7,
+            titulo: "Objeção 'vou pensar' – entendendo o que falta",
+            nivel: "Intermediário",
+            resumo: "Como responder 'vou pensar' sem pressionar, mas também sem aceitar como resposta vazia.",
+            pontos: [
+                "'Vou pensar' muitas vezes é 'não sei como dizer não'.",
+                "Você precisa descobrir o que exatamente ele quer pensar.",
+                "Ajude o lead a organizar o pensamento, não a fugir.",
+                "Seu tom deve ser leve, zero defensivo."
+            ],
+            exercicio: "Monte uma resposta para 'vou pensar e depois te falo'.",
+            sugestaoResposta: "'Perfeito, faz sentido você pensar sim. Só para eu te ajudar nesse pensamento: sobre o que exatamente você sente que precisa refletir mais? Sobre o investimento, sobre o tempo, sobre confiar em mais uma mentoria, ou outra coisa?'",
+            dicaCriativa: "Se ele abrir o jogo, pode perguntar: 'De 0 a 10, o quanto você sente que essa mentoria é pra você? O que falta pra virar 9 ou 10?'"
+        },
+        {
+            numero: 8,
+            titulo: "Encaminhando para o fechamento sem ser vendedor chato",
+            nivel: "Intermediário",
+            resumo: "Como convidar o lead para o próximo passo de forma natural, depois da clareza.",
+            pontos: [
+                "Fechamento começa no diagnóstico, não no final.",
+                "Você só convida para o próximo passo quando fez sentido para o lead.",
+                "Use convites, não imposições.",
+                "Mostre o caminho, não empurre a pessoa."
+            ],
+            exercicio: "Crie uma frase de transição do diagnóstico para o convite da mentoria.",
+            sugestaoResposta: "'Pelo que você me contou, faz muito sentido você estar buscando ajuda agora. Se fizer sentido para você também, o próximo passo é eu te explicar rapidinho como a mentoria funciona e ver se ela se encaixa no seu momento. Pode ser?'",
+            dicaCriativa: "Sempre peça permissão antes de explicar a mentoria. Perguntar 'pode ser?' tira a sensação de pressão."
+        },
+        {
+            numero: 9,
+            titulo: "Organização de atendimentos – não se perder no meio dos leads",
+            nivel: "Intermediário",
+            resumo: "Organize seu fluxo para não esquecer leads, follow-ups e próximos passos.",
+            pontos: [
+                "Use planilha ou CRM simples, mas use algo.",
+                "Registre: nome, dor principal, objeções e próximo passo.",
+                "Tenha horários específicos do dia para follow-up.",
+                "Volume sem organização = dinheiro jogado fora."
+            ],
+            exercicio: "Descreva como você vai organizar seus atendimentos a partir de hoje (ferramenta, campos e rotina).",
+            sugestaoResposta: "Vou usar uma planilha com: nome, contato, canal, dor principal, objeção, status (novo, em conversa, aguardando resposta, fechado, não fechou) e próximo passo. Vou revisar essa planilha 2x por dia: uma de manhã para ver quem chamar e uma à noite para atualizar quem respondeu.",
+            dicaCriativa: "Crie um campo na planilha chamado 'frase-chave do lead' – isso é ouro para reconectar depois."
+        },
+        {
+            numero: 10,
+            titulo: "Simulação guiada – atendimento completo do início ao encaminhamento",
+            nivel: "Intermediário",
+            resumo: "Aqui você junta tudo: abertura, perguntas, validação, objeção e convite para o próximo passo.",
+            pontos: [
+                "Você não precisa ser perfeito, precisa ser consistente.",
+                "O objetivo aqui é praticar o fluxo inteiro sem travar.",
+                "Depois dessa aula, você já consegue atender leads reais.",
+                "Erros na simulação são bem-vindos: aqui é o lugar de errar."
+            ],
+            exercicio: "Simule um atendimento completo por texto: o lead chegou, você abriu a conversa, fez perguntas, validou, lidou com uma objeção e encaminhou para o fechamento.",
+            sugestaoResposta: "Oi, [nome], tudo bem? Vi que você se interessou pela nossa mentoria de [tema]. Me conta rapidinho: hoje, qual é a sua maior dificuldade nessa área? ... (lead responde) ... Entendo, é bem frustrante [espelha a dor]. Deixa eu te perguntar: o que você já tentou fazer para mudar isso até agora? ... (lead responde) ... Faz sentido. E se isso continuar exatamente assim pelos próximos 6 meses, o que você acha que continua acontecendo? ... (lead responde) ... Perfeito, obrigado por abrir isso comigo. Pelo que você me falou, faz sentido você buscar uma mentoria agora. Se fizer sentido pra você, posso te explicar rapidinho como funciona e ver se se encaixa no que você está procurando. Pode ser?",
+            dicaCriativa: "Grave um áudio seu lendo o fluxo que você escreveu. Ouça e perceba: você teria vontade de continuar essa conversa se fosse o lead?"
+        },
+        {
+            numero: 11,
+            titulo: "Roteiros para diferentes canais (WhatsApp, Instagram, ligação)",
+            nivel: "Avançado",
+            resumo: "Adapte a mesma essência de conversa para cada canal sem perder a naturalidade.",
+            pontos: [
+                "No WhatsApp, texto curto ganha.",
+                "No Instagram, contexto é menor, então seja ainda mais direto.",
+                "Na ligação, tom de voz é tudo.",
+                "A lógica é a mesma, só muda o formato."
+            ],
+            exercicio: "Pegue uma mesma situação de lead e escreva como você abordaria no WhatsApp, no Instagram e por ligação.",
+            sugestaoResposta: "WhatsApp: 'Oi, [nome], vi seu interesse na mentoria de [tema]. Em qual área você mais sente que precisa de ajuda hoje?' Instagram: 'Oi, [nome]! Vi que você interagiu com nosso conteúdo sobre [tema]. Você está passando por isso agora também?' Ligação: 'Oi, [nome], tudo bem? Aqui é [seu nome], da equipe da mentoria [nome]. Vi que você demonstrou interesse e queria entender um pouco do que está acontecendo com você nessa área. Pode ser?'",
+            dicaCriativa: "Crie um bloco de notas no celular com mini-scripts por canal. Isso facilita muito na hora que o lead chega."
+        },
+        {
+            numero: 12,
+            titulo: "Leads frios vs. leads quentes – ajustando a energia",
+            nivel: "Avançado",
+            resumo: "Nem todo lead chegou no mesmo nível de consciência. Sua abordagem precisa acompanhar isso.",
+            pontos: [
+                "Lead frio: não sabe direito o que quer ainda.",
+                "Lead morno: já sente a dor e está curioso.",
+                "Lead quente: já quer resolver e está decidido a investir.",
+                "Seu tom e profundidade de perguntas muda em cada caso."
+            ],
+            exercicio: "Escreva 1 pergunta para lead frio, 1 para lead morno e 1 para lead quente, sobre mentoria de desenvolvimento pessoal.",
+            sugestaoResposta: "Frio: 'O que mais te chamou atenção nesse conteúdo que você viu nosso?' Morno: 'O que hoje mais te incomoda na forma como você lida com você mesmo(a)?' Quente: 'O que falta para você finalmente resolver isso com ajuda de uma mentoria?'",
+            dicaCriativa: "Observe de onde o lead veio (anúncio, indicação, conteúdo). Isso já te dá pista do nível de consciência."
+        },
+        {
+            numero: 13,
+            titulo: "Follow-up inteligente – voltar sem parecer insistente",
+            nivel: "Avançado",
+            resumo: "Aprenda a fazer follow-up com contexto e respeito, sem ficar só no 'e aí, vai fechar?'.",
+            pontos: [
+                "Follow-up sem contexto parece cobrança.",
+                "Retome algo que o lead falou antes.",
+                "Mostre que você lembra da história dele, não só do dinheiro.",
+                "Defina momento certo para parar o follow-up."
+            ],
+            exercicio: "Crie uma mensagem de follow-up para um lead que disse que precisava de alguns dias para organizar as finanças.",
+            sugestaoResposta: "'Oi, [nome], tudo bem? Aqui é o [seu nome], da mentoria [nome]. Alguns dias atrás você comentou que queria muito resolver [dor que ele comentou], mas precisava organizar as finanças primeiro. Só passei para saber se você conseguiu se organizar e se ainda faz sentido para você a ideia da mentoria.'",
+            dicaCriativa: "No primeiro contato, já combine o follow-up: 'Posso te chamar de novo em X dias só pra ver como você decidiu?'"
+        },
+        {
+            numero: 14,
+            titulo: "Autoanálise: melhorando a cada atendimento",
+            nivel: "Avançado",
+            resumo: "Como revisar suas próprias conversas para evoluir rápido como SDR.",
+            pontos: [
+                "Separe 2 atendimentos por semana para revisar.",
+                "Observe onde o lead esfriou na conversa.",
+                "Veja se você fez perguntas demais ou de menos.",
+                "Anote boas frases que você mesmo falou."
+            ],
+            exercicio: "Descreva um plano semanal de autoanálise dos seus atendimentos.",
+            sugestaoResposta: "Toda sexta-feira à noite vou separar 30 minutos para revisar 2 atendimentos: um que fluiu bem e um que não. Vou observar: onde o lead começou a responder menos, quais perguntas funcionaram melhor e o que eu poderia ter perguntado e não perguntei.",
+            dicaCriativa: "Crie uma pasta 'conversas que deram certo' e outra 'conversas que travaram'. Isso vira material de estudo seu."
+        },
+        {
+            numero: 15,
+            titulo: "Plano de evolução em 90 dias como SDR de mentorias",
+            nivel: "Avançado",
+            resumo: "Fechando com um plano claro de prática, metas e rotina para você crescer de verdade nessa função.",
+            pontos: [
+                "Defina meta de atendimentos semanais.",
+                "Defina meta de evolução, não só de fechamento.",
+                "Tenha dias de estudo e dias de prática intensa.",
+                "SDR bom não nasce pronto, é construído."
+            ],
+            exercicio: "Monte seu plano de 90 dias com metas de estudo, prática e resultados (em volume de leads e encaminhamentos).",
+            sugestaoResposta: "Nos próximos 90 dias, quero atender pelo menos X leads por semana. Vou estudar 3 aulas por semana e separar 2 dias para foco em atendimento. Minha meta é aumentar minha taxa de encaminhamento para o closer em Y%. Toda semana vou revisar meus atendimentos e ajustar minhas perguntas.",
+            dicaCriativa: "Trate você mesmo como um 'projeto de alta performance'. Coloque lembretes, revise metas e comemore pequenas evoluções."
+        }
+    ];
+
+    state.aulas = aulasData;
+
+    // ---------- HELPERS DOM ----------
+    const $ = (id) => document.getElementById(id);
+
+    function updateUserBadge() {
+        const label = state.nome
+            ? `Treinando: ${state.nome}`
+            : "Bem-vindo(a), SDR!";
+        $("userNameLabel").textContent = label;
+    }
+
+    // ---------- FLUXO DE TELAS ----------
+    function goToQuestionario() {
+        const nome = $("nome").value.trim();
+        state.nome = nome || "SDR";
+        updateUserBadge();
+
+        $("stepName").classList.add("hidden");
+        $("stepQuestionario").classList.remove("hidden");
+    }
+
+    function backToName() {
+        $("stepQuestionario").classList.add("hidden");
+        $("stepDiagnostico").classList.add("hidden");
+        $("stepName").classList.remove("hidden");
+    }
+
+    function refazerQuestionario() {
+        $("stepDiagnostico").classList.add("hidden");
+        $("stepQuestionario").classList.remove("hidden");
+    }
+
+    function irParaAulas() {
+        // Foca visualmente nas aulas (já estamos na mesma página)
+        if (state.aulaRecomendada) {
+            selecionarAulaPorNumero(state.aulaRecomendada);
+        }
+        $("aulaTitulo").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // ---------- QUESTIONÁRIO (PILLS) ----------
+    function setupPills(groupId, onChange) {
+        const container = $(groupId);
+        if (!container) return;
+        const options = container.querySelectorAll(".pill-option");
+        options.forEach((opt) => {
+            opt.addEventListener("click", () => {
+                options.forEach((o) => o.classList.remove("active"));
+                opt.classList.add("active");
+                const value = parseInt(opt.getAttribute("data-value"), 10);
+                onChange(value);
+            });
+        });
+    }
+
+    setupPills("nivelExperiencia", (value) => {
+        state.nivelExperiencia = value;
+    });
+
+    setupPills("confiancaNivel", (value) => {
+        state.confianca = value;
+    });
+
+    // ---------- DIAGNÓSTICO ----------
+    function gerarDiagnostico() {
+        const canal = $("canalFavorito").value;
+        const dif = $("maiorDificuldade").value;
+        const resultadoDesejado = $("resultadoDesejado").value.trim();
+        const historicoTreino = $("historicoTreino").value.trim();
+
+        state.canalFavorito = canal;
+        state.maiorDificuldade = dif;
+
+        // Score simples
+        const exp = state.nivelExperiencia || 1;
+        const conf = state.confianca || 1;
+        let score = exp + conf;
+
+        let nivel = "Básico";
+        let aulaRecomendada = 1;
+
+        if (score <= 4) {
+            nivel = "Básico";
+            aulaRecomendada = 1;
+        } else if (score <= 6) {
+            nivel = "Intermediário";
+            aulaRecomendada = 4;
+        } else {
+            nivel = "Avançado";
+            aulaRecomendada = 8;
+        }
+
+        state.nivelDiagnostico = nivel;
+        state.aulaRecomendada = aulaRecomendada;
+
+        // Badge de nível
+        const nivelBadge = $("nivelBadge");
+        nivelBadge.innerHTML = "";
+
+        nivelBadge.className = "nivel-tag"; // reset
+        if (nivel === "Básico") {
+            nivelBadge.classList.add("nivel-basico");
+            nivelBadge.innerHTML = "Nível atual: Básico – começando a jornada como SDR.";
+        } else if (nivel === "Intermediário") {
+            nivelBadge.classList.add("nivel-intermediario");
+            nivelBadge.innerHTML = "Nível atual: Intermediário – já tem base, agora é hora de afiar.";
+        } else {
+            nivelBadge.classList.add("nivel-avancado");
+            nivelBadge.innerHTML = "Nível atual: Avançado – foco em refinamento e volume.";
+        }
+
+        // Texto resumo
+        const resumoEl = $("diagnosticoResumo");
+        const nome = state.nome || "Você";
+        let resumo = `${nome}, com base nas respostas que você deu, você foi classificado(a) como nível ${nivel} em SDR de mentorias.`;
+
+        const canalTxt = `Seu canal de foco inicial será: ${canal}.`;
+        let dificuldadeTxt = "";
+        if (dif === "perguntas") {
+            dificuldadeTxt = "Seu maior ponto de atenção hoje é criar boas perguntas que realmente puxam a verdade do lead.";
+        } else if (dif === "objeções") {
+            dificuldadeTxt = "Seu maior ponto de atenção hoje é lidar com objeções sem travar ou ficar na defensiva.";
+        } else if (dif === "fechamento") {
+            dificuldadeTxt = "Seu maior ponto de atenção hoje é conduzir o lead até o próximo passo sem parecer forçar.";
+        } else if (dif === "medo") {
+            dificuldadeTxt = "Seu maior ponto de atenção hoje é a insegurança de parecer insistente ou chato.";
+        } else if (dif === "organizacao") {
+            dificuldadeTxt = "Seu maior ponto de atenção hoje é organizar atendimentos, follow-ups e próximos passos.";
+        }
+
+        resumoEl.textContent = `${resumo} ${dificuldadeTxt} ${canalTxt}`;
+
+        // Texto detalhado
+        let detalhado = "";
+        if (nivel === "Básico") {
+            detalhado =
+                "Você está no início da jornada, então o foco agora é dominar o básico muito bem: mentalidade, função de SDR, abertura de conversa e perguntas essenciais. Não tenha pressa de ir para coisas avançadas – dominar o simples é o que paga as contas. Comece pelas aulas 1 a 4, com calma.";
+        } else if (nivel === "Intermediário") {
+            detalhado =
+                "Você já tem certo repertório e provavelmente já falou com alguns leads antes. Agora é hora de ajustar o fino: perguntas mais profundas, validação forte, objeções e encaminhamento elegante. Foque principalmente nas aulas 3 a 10 e treine respostas em voz alta ou por texto.";
+        } else {
+            detalhado =
+                "Você já tem boa noção de conversa com leads. Seu próximo nível vem da combinação de volume, organização e refinamento de detalhes. Trabalhe forte as aulas 8 a 15, principalmente follow-up inteligente, análise de conversas e plano de evolução em 90 dias.";
+        }
+
+        if (resultadoDesejado) {
+            detalhado +=
+                " Você mencionou que, em 90 dias, gostaria de: \"" +
+                resultadoDesejado +
+                "\". Use isso como norte nas suas práticas.";
+        }
+
+        if (historicoTreino) {
+            detalhado +=
+                " Seu histórico com treinamentos/mentorias também conta: lembre-se do que não funcionou antes para não repetir os mesmos erros.";
+        }
+
+        $("diagnosticoTexto").textContent = detalhado;
+        $("aulaRecomendadaTexto").textContent =
+            "Aula recomendada inicial: " + aulaRecomendada;
+
+        // Atualiza nível nas aulas
+        $("nivelAtualLabel").textContent = "Nível: " + nivel;
+
+        // Mostra diagnóstico
+        $("stepQuestionario").classList.add("hidden");
+        $("stepDiagnostico").classList.remove("hidden");
+
+        // Popular lista de aulas (caso ainda não tenha sido)
+        renderListaAulas();
+    }
+
+    // ---------- LISTA DE AULAS ----------
+    function renderListaAulas() {
+        const lista = $("listaAulas");
+        lista.innerHTML = "";
+
+        state.aulas.forEach((aula, idx) => {
+            const div = document.createElement("div");
+            div.className = "aula-item";
+            div.setAttribute("data-index", idx);
+
+            const title = document.createElement("div");
+            title.className = "aula-item-title";
+            title.textContent = `Aula ${aula.numero} – ${aula.titulo}`;
+
+            const meta = document.createElement("div");
+            meta.className = "aula-item-meta";
+            meta.innerHTML = `
+                <span>${aula.nivel}</span> • 
+                <span>${aula.resumo.slice(0, 65)}...</span>
+            `;
+
+            div.appendChild(title);
+            div.appendChild(meta);
+
+            div.addEventListener("click", () => {
+                selecionarAula(idx);
+            });
+
+            lista.appendChild(div);
+        });
+    }
+
+    function clearActiveAula() {
+        const itens = document.querySelectorAll(".aula-item");
+        itens.forEach((i) => i.classList.remove("active"));
+    }
+
+    function selecionarAula(index) {
+        state.aulaAtualIndex = index;
+        clearActiveAula();
+
+        const lista = $("listaAulas");
+        const itens = lista.querySelectorAll(".aula-item");
+        if (itens[index]) {
+            itens[index].classList.add("active");
+        }
+
+        const aula = state.aulas[index];
+        $("aulaTitulo").textContent = `Aula ${aula.numero} – ${aula.titulo}`;
+        $("aulaMeta").textContent = `Nível sugerido: ${aula.nivel} • Foco em SDR de mentorias.`;
+        $("aulaResumo").textContent = aula.resumo;
+
+        const pontosList = $("aulaPontos");
+        pontosList.innerHTML = "";
+        aula.pontos.forEach((p) => {
+            const li = document.createElement("li");
+            li.textContent = p;
+            pontosList.appendChild(li);
+        });
+
+        $("aulaExercicioTexto").textContent = aula.exercicio;
+        $("respostaExercicio").value = "";
+        $("saidaHelpers").textContent = "";
+
+        $("aulaResumoSection").classList.remove("hidden");
+        $("aulaPontosSection").classList.remove("hidden");
+        $("aulaExercicioSection").classList.remove("hidden");
+    }
+
+    function selecionarAulaPorNumero(numero) {
+        const index = state.aulas.findIndex((a) => a.numero === numero);
+        if (index >= 0) {
+            selecionarAula(index);
+        }
+    }
+
+    // ---------- HELPERS DE EXERCÍCIO ----------
+    function mostrarSugestaoResposta() {
+        if (state.aulaAtualIndex === null) return;
+        const aula = state.aulas[state.aulaAtualIndex];
+
+        let prefixo = "";
+        if (state.nivelDiagnostico === "Básico") {
+            prefixo = "[Sugestão simples para você adaptar]: ";
+        } else if (state.nivelDiagnostico === "Intermediário") {
+            prefixo = "[Sugestão para você ajustar do seu jeito]: ";
+        } else {
+            prefixo = "[Sugestão base – deixe ainda mais afiada com seu estilo]: ";
+        }
+
+        $("saidaHelpers").innerHTML =
+            "<span class='highlight'>" + prefixo + aula.sugestaoResposta + "</span>";
+    }
+
+    function mostrarDicaCriativa() {
+        if (state.aulaAtualIndex === null) return;
+        const aula = state.aulas[state.aulaAtualIndex];
+
+        $("saidaHelpers").innerHTML =
+            "<span class='highlight'>Dica de pergunta criativa: </span>" +
+            aula.dicaCriativa;
+    }
+
+    // ---------- INIT ----------
+    // Inicialmente, sem diagnóstico, lista vazia.
+    // Depois que gerar, chamamos renderListaAulas().
+
+</script>
+</body>
+</html>
